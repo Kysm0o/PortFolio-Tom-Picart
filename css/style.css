@@ -1,0 +1,438 @@
+/* =======================================================
+   SUPER-EARTH TACTICAL INTERFACE (HELLDIVERS 2 STYLE)
+   BUT Informatique - Tom Picart Portfolio
+   ======================================================= */
+
+/* --- SYSTEM CONFIG (Couleurs & Thème) --- */
+:root {
+    --hd-noir-metal: #0b0f12;       /* Fond d'interface blindé */
+    --hd-jaune: #ffe600;            /* Jaune Helldivers officiel */
+    --hd-jaune-sombre: #b3a200;     /* Jaune atténué pour les détails */
+    --hd-texte-clair: #f0f3f5;      /* Blanc légèrement bleuté */
+    --hd-gris-armure: #4a5459;      /* Bordures et éléments inactifs */
+    --hd-vert-dispo: #26e600;       /* Voyant d'état positif */
+    --hd-bleu-spec: #00b8ff;        /* Teinte des cartes d'atouts spéciaux */
+    --hd-panneau: rgba(15, 22, 26, 0.85); /* Fond des blocs tactiques */
+}
+
+/* --- SYSTEM RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-transform: uppercase; /* Donne directement le ton militaire à tout le texte */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--hd-noir-metal);
+    color: var(--hd-texte-clair);
+    min-height: 100vh;
+    letter-spacing: 0.05em;
+    
+    /* Image de fond teintée en sombre et kaki/métal lourd */
+    background: 
+        radial-gradient(circle at 50% 30%, rgba(255, 230, 0, 0.03), transparent 60%),
+        linear-gradient(rgba(11, 15, 18, 0.94), rgba(11, 15, 18, 0.94)),
+        url('https://wallpaperaccess.com/full/1145359.png') center/cover no-repeat fixed;
+}
+
+/* --- BANDEAU SUPERIEUR D'ALERTE --- */
+.bandeau-alerte {
+    background-color: var(--hd-jaune);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 0.4rem;
+    letter-spacing: 0.15em;
+    box-shadow: 0 2px 10px rgba(255, 230, 0, 0.2);
+}
+
+/* --- CONTENEUR CENTRAL --- */
+.wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+}
+
+/* --- FICHE SIGNALÉTIQUE (HERO) --- */
+.fiche-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 3.5rem;
+    border: 2px solid var(--hd-gris-armure);
+    background: var(--hd-panneau);
+    padding: 2rem 1.5rem;
+    position: relative;
+    /* Coins coupés façon interface de jeu */
+    clip-path: polygon(0 0, 94% 0, 100% 12%, 100% 100%, 6% 100%, 0 88%);
+}
+
+.avatar-cadre {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.avatar-photo {
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--hd-jaune);
+    object-fit: cover;
+    display: block;
+    background-color: #1a2329;
+}
+
+/* Badge d'état opérationnel */
+.statut-balise {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--hd-vert-dispo);
+    color: #000;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.6rem;
+    border-radius: 2px;
+    box-shadow: 0 0 10px var(--hd-vert-dispo);
+}
+
+.identite-titre {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--hd-texte-clair);
+    margin-bottom: 0.2rem;
+}
+
+.identite-titre span {
+    color: var(--hd-jaune);
+}
+
+.grade-tagline {
+    font-size: 0.8rem;
+    color: var(--hd-jaune-sombre);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+/* Liste des badges de situation */
+.groupe-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.badge-tactique {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--hd-gris-armure);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--hd-texte-clair);
+}
+
+.badge-tactique.spec {
+    border-color: var(--hd-jaune);
+    color: var(--hd-jaune);
+    background: rgba(255, 230, 0, 0.05);
+}
+
+/* --- COMPOSANTS DES SECTIONS MILITAIRES --- */
+.bloc-tactique {
+    margin-bottom: 3rem;
+}
+
+.entete-section {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.index-section {
+    color: var(--hd-jaune);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.titre-section {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--hd-texte-clair);
+}
+
+.ligne-brute {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--hd-gris-armure), transparent);
+}
+
+/* Panneau de texte de mission */
+.panneau-militaire {
+    background: var(--hd-panneau);
+    border-left: 4px solid var(--hd-jaune);
+    border-top: 1px solid var(--hd-gris-armure);
+    border-right: 1px solid var(--hd-gris-armure);
+    border-bottom: 1px solid var(--hd-gris-armure);
+    padding: 1.5rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.panneau-militaire strong {
+    color: var(--hd-jaune);
+    font-weight: 700;
+}
+
+/* --- GRILLE ARSENAL (COMPÉTENCES) --- */
+.grille-arsenal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+.module-arme {
+    background: var(--hd-panneau);
+    border: 1px solid var(--hd-gris-armure);
+    padding: 0.65rem 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.module-arme:hover {
+    border-color: var(--hd-jaune);
+    background: rgba(255, 230, 0, 0.04);
+    transform: translateX(3px); /* Effet de décalage militaire */
+}
+
+/* Voyants tactiques de couleur */
+.voyant {
+    width: 6px;
+    height: 6px;
+    background-color: var(--hd-texte-clair);
+}
+.voyant.spec { background-color: var(--hd-jaune); box-shadow: 0 0 5px var(--hd-jaune); }
+.voyant.alert { background-color: var(--hd-bleu-spec); box-shadow: 0 0 5px var(--hd-bleu-spec); }
+
+/* --- SYSTEMES DE JAUGES / SECTEURS --- */
+.conteneur-jauges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--hd-panneau);
+    border: 1px solid var(--hd-gris-armure);
+    padding: 1.2rem;
+}
+
+.bloc-jauge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.label-jauge {
+    width: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--hd-texte-clair);
+}
+
+.glissiere-fond {
+    flex: 1;
+    height: 10px;
+    background: #151c21;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1px;
+}
+
+.glissiere-barre {
+    height: 100%;
+    background-color: var(--hd-jaune);
+}
+
+.valeur-jauge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--hd-jaune);
+    width: 45px;
+    text-align: right;
+}
+
+/* --- HISTORIQUE MILITAIRE (TIMELINE) --- */
+.historique-militaire {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.etape-mission {
+    background: var(--hd-panneau);
+    border: 1px solid var(--hd-gris-armure);
+    padding: 1.2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.bloc-statut-point {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 3px;
+}
+
+.point-tactique {
+    width: 8px;
+    height: 8px;
+    background-color: var(--hd-jaune);
+    transform: rotate(45deg); /* Petit losange tactique */
+}
+
+.point-tactique.spec {
+    background-color: var(--hd-gris-armure);
+}
+
+.date-mission {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--hd-jaune-sombre);
+    margin-bottom: 0.2rem;
+}
+
+.nom-mission {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--hd-texte-clair);
+    margin-bottom: 0.15rem;
+}
+
+.lieu-mission {
+    font-size: 0.8rem;
+    color: #8fa0a8;
+}
+
+/* --- BOUTONS D'ENTRÉE DES CODES / COMMANDES --- */
+.grille-boutons-double {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.grille-boutons-triple {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+.btn-tactique {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    border: 1px solid var(--hd-gris-armure);
+    background: var(--hd-panneau);
+    color: var(--hd-texte-clair);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    text-align: center;
+}
+
+/* État survolé lourd (Jaune d'alerte) */
+.btn-tactique:hover {
+    background-color: var(--hd-texte-clair);
+    color: #000;
+    border-color: var(--hd-texte-clair);
+}
+
+/* Variante Jaune par défaut */
+.btn-tactique.jaune {
+    background-color: var(--hd-jaune);
+    color: #000;
+    border-color: var(--hd-jaune);
+}
+
+.btn-tactique.jaune:hover {
+    background-color: var(--hd-texte-clair);
+    color: #000;
+    border-color: var(--hd-texte-clair);
+}
+
+/* Boutons réseaux ajustés */
+.btn-tactique.reseau {
+    font-size: 0.75rem;
+    border-bottom: 3px solid var(--hd-gris-armure);
+}
+.btn-tactique.reseau:hover {
+    border-bottom-color: var(--hd-texte-clair);
+}
+
+/* --- TOAST TERMINAL --- */
+.terminal-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    background: #000;
+    border: 2px solid var(--hd-jaune);
+    color: var(--hd-jaune);
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.7rem 1.5rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+}
+
+.terminal-toast.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* --- PIED DE PAGE MILITAIRE --- */
+.footer-tactique {
+    text-align: center;
+    margin-top: 5rem;
+    font-size: 0.7rem;
+    color: var(--hd-gris-armure);
+    line-height: 1.5;
+}
+
+.footer-tactique .annee {
+    margin-top: 0.5rem;
+    color: var(--hd-jaune-sombre);
+    font-weight: 600;
+}
+
+/* --- INTERFACE ADAPTATIVE (RESPONSIVE) --- */
+@media (max-width: 540px) {
+    .grille-boutons-double { grid-template-columns: 1fr; }
+    .grille-boutons-triple { grid-template-columns: 1fr; }
+    .grille-arsenal { grid-template-columns: repeat(2, 1fr); }
+    .identite-titre { font-size: 2rem; }
+    .fiche-header { clip-path: none; } /* Enlève les coins coupés sur petit écran pour éviter les bugs */
+}
